@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page.title }} | Book Companion</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f8;
+            color: #222;
+        }
+
+        header {
+            background-color: #17365d;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #24476b;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        article {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            line-height: 1.7;
+        }
+
+        article h2 {
+            color: #17365d;
+        }
+
+        article code {
+            background: #eef1f4;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>{{ page.title }}</h1>
+    <p>Book Companion Troubleshooting Guide</p>
+</header>
+
+<nav>
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <a href="{{ '/videos/' | relative_url }}">Videos</a>
+    <a href="{{ '/troubleshooting/' | relative_url }}">Troubleshooting</a>
+</nav>
+
+<main>
+    <article>
+        {{ content }}
+    </article>
+</main>
+
+</body>
+</html>
