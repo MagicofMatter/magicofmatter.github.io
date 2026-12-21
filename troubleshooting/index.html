@@ -24,6 +24,20 @@
 </nav>
 
 <main>
+<div class="search-container">
+    <label for="troubleshooting-search">
+        Search Troubleshooting Articles
+    </label>
+
+    <input
+        type="search"
+        id="troubleshooting-search"
+        placeholder="Search by article title..."
+        autocomplete="off"
+    >
+
+    <p id="search-results" aria-live="polite"></p>
+</div>
 {% assign guides = site.pages | where: "layout", "article" %}
 {% assign categories = guides | group_by: "category" | sort: "name" %}
 
