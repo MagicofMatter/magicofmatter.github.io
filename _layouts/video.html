@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ page.title | escape }} | Magic of Matter</title>
+
+    <link rel="stylesheet"
+          href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+
+<body>
+
+<header>
+    <h1>{{ page.title | escape }}</h1>
+    <p>Magic of Matter Video Demonstration</p>
+</header>
+
+<nav>
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <a href="{{ '/videos/' | relative_url }}">Video Demonstrations</a>
+    <a href="{{ '/troubleshooting/' | relative_url }}">Troubleshooting</a>
+</nav>
+
+<main>
+
+    <div class="card">
+
+        <h2>Watch the Demonstration</h2>
+
+        {% if page.video_file %}
+
+        <div class="video-container">
+            <video controls preload="metadata">
+                <source
+                    src="{{ page.video_file | relative_url }}"
+                    type="video/mp4">
+
+                Your browser does not support HTML5 video.
+            </video>
+        </div>
+
+        {% else %}
+
+        <p>
+            This demonstration video is not available yet.
+            Please check back later.
+        </p>
+
+        {% endif %}
+
+        {% if content != "" %}
+
+        <section class="video-description">
+            {{ content }}
+        </section>
+
+        {% endif %}
+
+        <p>
+            <a href="{{ '/videos/' | relative_url }}">
+                Back to Video Demonstrations
+            </a>
+        </p>
+
+    </div>
+
+</main>
+
+</body>
+</html>
