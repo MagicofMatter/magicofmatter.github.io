@@ -84,6 +84,8 @@ main {
     padding: 0 20px;
 }
 
+/* CONTENT CARDS */
+
 .card,
 article {
     background: var(--surface);
@@ -91,7 +93,8 @@ article {
     margin-bottom: 25px;
     border-radius: 12px;
     border: 1px solid var(--border);
-    box-shadow: 0 4px 12px rgba(0,
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
 
 /* TROUBLESHOOTING DROPDOWNS */
 
