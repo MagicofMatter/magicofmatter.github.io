@@ -24,7 +24,7 @@
 </nav>
 
 <main>
-    {% assign guides = site.pages | where: "layout", "article" %}
+{% assign guides = site.pages | where: "layout", "article" %}
 {% assign categories = guides | group_by: "category" | sort: "name" %}
 
 {% for category in categories %}
@@ -35,6 +35,7 @@
         {{ category.name | default: "Uncategorized" | escape }}
     </summary>
 
+    {% assign sorted_guides = category.items | sort: "title" %}
     {% for guide in sorted_guides %}
 
     <div class="card">
