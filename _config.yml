@@ -2,3 +2,5 @@ title: The Magic of Matter
 description: Video demonstrations and troubleshooting guides
 markdown: kramdown
 permalink: pretty
+exclude:
+  - templates/
