@@ -165,3 +165,8 @@ article {
     box-shadow: 0 0 0 3px rgba(0,166,255,0.15);
 }
 
+/* Ensure search-filtered items stay hidden */
+.troubleshooting-category[hidden],
+.troubleshooting-category .card[hidden] {
+    display: none !important;
+}
