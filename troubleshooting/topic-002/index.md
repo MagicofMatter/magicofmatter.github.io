@@ -1,6 +1,7 @@
 ---
 layout: article
 title: Automation
+category: Equipment
 permalink: /troubleshooting/topic-002/
 ---
 

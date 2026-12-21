@@ -24,21 +24,36 @@
 </nav>
 
 <main>
-    {% assign guides = site.pages | where: "layout", "article" | sort: "title" %}
+    {% assign guides = site.pages | where: "layout", "article" %}
+{% assign categories = guides | group_by: "category" | sort: "name" %}
 
-{% for guide in guides %}
-<div class="card">
-    <h2>{{ guide.title }}</h2>
+{% for category in categories %}
 
-    <p>
-        Read the troubleshooting guide for
-        {{ guide.title }}.
-    </p>
+<section class="troubleshooting-category">
 
-    <a href="{{ guide.url | relative_url }}">
-        Read Troubleshooting Guide
-    </a>
-</div>
+    <h2>{{ category.name | default: "Uncategorized" | escape }}</h2>
+
+    {% assign sorted_guides = category.items | sort: "title" %}
+
+    {% for guide in sorted_guides %}
+
+    <div class="card">
+        <h3>{{ guide.title | escape }}</h3>
+
+        <p>
+            Read the troubleshooting guide for
+            {{ guide.title | escape }}.
+        </p>
+
+        <a href="{{ guide.url | relative_url }}">
+            Read Troubleshooting Guide
+        </a>
+    </div>
+
+    {% endfor %}
+
+</section>
+
 {% endfor %}
 </main>
 

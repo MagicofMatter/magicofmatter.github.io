@@ -1,6 +1,7 @@
 ---
 layout: article
 title: Troubleshooting Topic 001
+category: General
 permalink: /troubleshooting/topic-001/
 ---
 
