@@ -1,6 +1,8 @@
 ---
 layout: article
 title: Replace With Article Title
+category: General
+permalink: /troubleshooting/replace-with-topic-id/
 ---
 
 # Replace With Article Title
