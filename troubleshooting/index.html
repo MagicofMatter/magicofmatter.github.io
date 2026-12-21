@@ -29,11 +29,11 @@
 
 {% for category in categories %}
 
-<section class="troubleshooting-category">
+<details class="troubleshooting-category">
 
-    <h2>{{ category.name | default: "Uncategorized" | escape }}</h2>
-
-    {% assign sorted_guides = category.items | sort: "title" %}
+    <summary>
+        {{ category.name | default: "Uncategorized" | escape }}
+    </summary>
 
     {% for guide in sorted_guides %}
 
@@ -52,7 +52,7 @@
 
     {% endfor %}
 
-</section>
+</details>
 
 {% endfor %}
 </main>
