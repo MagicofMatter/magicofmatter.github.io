@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,16 +24,22 @@
 </nav>
 
 <main>
-    <div class="card">
-    <h2>Troubleshooting Topic 001</h2>
-    <p>View the troubleshooting steps for this topic.</p>
-    <a href="topic-001/">Read Troubleshooting Guide</a>
-    </div>
+    {% assign guides = site.pages | where: "layout", "article" | sort: "title" %}
 
-    <div class="card">
-        <h2>Troubleshooting Topic 002</h2>
-        <p>Additional troubleshooting articles will appear here.</p>
-    </div>
+{% for guide in guides %}
+<div class="card">
+    <h2>{{ guide.title }}</h2>
+
+    <p>
+        Read the troubleshooting guide for
+        {{ guide.title }}.
+    </p>
+
+    <a href="{{ guide.url | relative_url }}">
+        Read Troubleshooting Guide
+    </a>
+</div>
+{% endfor %}
 </main>
 
 </body>
